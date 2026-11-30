@@ -4,9 +4,18 @@
 #include "api.h"
 
 
-inline pros::Motor left_lifters(12); // Two small gears for the intake: make it spin backward and cut the speed to half when on Drivebase 8/6/26
-inline pros::Motor right_lifters(-17); // Two small gears for the intake: make it spin backward and cut the speed to half when on Drivebase 8/6/26
+inline constexpr double LIFT_DOWN = 0;
+inline constexpr double LIFT_UP = -500;
 
-void set_left_input(int lifters);
-void set_right_input(int lifters);
+// Motors & PID (replace 1 and -2 with your actual ports)
+inline pros::Motor left_lifters(12);
+inline pros::Motor right_lifters(-17);
+
+inline ez::PID liftPID{0.45, 0, 0, 0, "Lift"};
+
+// Function declarations
+void set_lift(int input);
+void lift_wait();
+void lift_task();
+void lifters_init();
 void lifters_opcontrol();

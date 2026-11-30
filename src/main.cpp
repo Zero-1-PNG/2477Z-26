@@ -38,6 +38,8 @@ void initialize() {
   
   pros::delay(100);
 
+  lifters_init(); // Initialize lift PID 8/6/26
+
   left_lifters.set_brake_mode(MOTOR_BRAKE_HOLD);
   right_lifters.set_brake_mode(MOTOR_BRAKE_HOLD);
 

@@ -62,6 +62,7 @@ chassis.pid_wait();
 left_lifters.move(-70);
 right_lifters.move(-70);
 chassis.pid_drive_set(12.75_in, 100);
+chassis.pid_wait();
 left_lifters.move(0);
 right_lifters.move(0);
 chassis.pid_wait();
