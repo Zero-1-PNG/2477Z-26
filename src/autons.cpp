@@ -59,13 +59,10 @@ chassis.pid_drive_set(15_in, 100);
 chassis.pid_wait();
 chassis.pid_turn_set(-90_deg, 100);
 chassis.pid_wait();
-left_lifters.move(-70);
-right_lifters.move(-70);
+liftPID.target_set(LIFT_UP);
 chassis.pid_drive_set(12.75_in, 100);
 chassis.pid_wait();
-left_lifters.move(0);
-right_lifters.move(0);
-chassis.pid_wait();
+lift_wait();
 lower_doinker.set(false);
 pros::delay(200);
 }
