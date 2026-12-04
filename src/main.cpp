@@ -38,8 +38,6 @@ void initialize() {
   
   pros::delay(100);
 
-  lifters_init(); // Initialize lift PID 8/6/26
-
   left_lifters.set_brake_mode(MOTOR_BRAKE_HOLD);
   right_lifters.set_brake_mode(MOTOR_BRAKE_HOLD);
 
@@ -263,7 +261,7 @@ void ez_template_extras() {
     // chassis.opcontrol_arcade_flipped(ez::SPLIT);  // Flipped split arcade
     // chassis.opcontrol_arcade_flipped(ez::SINGLE);  // Flipped single arcade\
     
-  lifters_opcontrol(); // lift Control 8/6/26
+  lift_opcontrol(); // Lift Control 8/7/26
   doinker_opcontrol(); // Piston Control 8/7/26
   doinker_control(); // Claw Control 8/7/26
 
