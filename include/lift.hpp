@@ -7,5 +7,6 @@
 inline pros::Motor left_lifters(12);
 inline pros::Motor right_lifters(-17);
 
-void set_lift(int input);
-void lift_opcontrol();
+void set_left_input(int lifters);
+void set_right_input(int lifters);
+void lifters_opcontrol();

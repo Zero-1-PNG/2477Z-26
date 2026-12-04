@@ -53,7 +53,6 @@ void initialize() {
  // chassis.odom_tracker_left_set(&vert_tracker);
 
   // Configure your chassis controls
-  upper_doinker.set(true);
   lower_doinker.set(true);
   chassis.opcontrol_curve_buttons_toggle(true);   // Enables modifying the controller curve with buttons on the joysticks
   chassis.opcontrol_drive_activebrake_set(2.0);   // Sets the active brake kP. We recommend ~2.  0 will disable.
@@ -261,7 +260,7 @@ void ez_template_extras() {
     // chassis.opcontrol_arcade_flipped(ez::SPLIT);  // Flipped split arcade
     // chassis.opcontrol_arcade_flipped(ez::SINGLE);  // Flipped single arcade\
     
-  lift_opcontrol(); // Lift Control 8/7/26
+  lifters_opcontrol(); // Lift Control 8/7/26
   doinker_opcontrol(); // Piston Control 8/7/26
   doinker_control(); // Claw Control 8/7/26
 
