@@ -55,11 +55,11 @@ void default_constants() {
 // Trigger the selected autonomous routine
 
 void RedLeftAuton() {
- chassis.pid_drive_set(16_in, 60);
+chassis.pid_drive_set(16_in, 60);
 chassis.pid_wait();
 chassis.pid_turn_set(90_deg, 60); // If flipped to positive, it then is used for the right side, and vise versa
 chassis.pid_wait();
-chassis.pid_drive_set(13.5_in, 100);
+chassis.pid_drive_set(14_in, 100);
 chassis.pid_wait();
 left_lifters.move(100);
 right_lifters.move(100);
@@ -67,8 +67,15 @@ pros::delay(250);
 left_lifters.move(0);
 right_lifters.move(0);
 pros::delay(100);
+left_lifters.move(-100);
+right_lifters.move(-100);
+pros::delay(100);
 lower_doinker.set(false);
-pros::delay(200);
+pros::delay(100);
+left_lifters.move(0);
+right_lifters.move(0);
+chassis.pid_drive_set(-16_in, 100);
+chassis.pid_wait();
 }
 
 void BlueLeftAuton() {
