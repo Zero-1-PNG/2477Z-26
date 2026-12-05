@@ -55,34 +55,77 @@ void default_constants() {
 // Trigger the selected autonomous routine
 
 void RedLeftAuton() {
-chassis.pid_drive_set(16_in, 60);
+chassis.pid_drive_set(16_in, 70);
 chassis.pid_wait();
-chassis.pid_turn_set(90_deg, 60); // If flipped to positive, it then is used for the right side, and vise versa
+chassis.pid_turn_set(90_deg, 70); // If flipped to positive, it then is used for the right side, and vise versa
 chassis.pid_wait();
-chassis.pid_drive_set(13.75_in, 100);
+chassis.pid_drive_set(13.75_in, 70);
+chassis.pid_wait();
+
+
+left_lifters.move(100);
+right_lifters.move(100);
+pros::delay(250);
+left_lifters.move(-60);
+right_lifters.move(-60);
+pros::delay(200);
+left_lifters.brake();
+right_lifters.brake();
+lower_doinker.set(false);
+pros::delay(350);
+left_lifters.move(100);
+right_lifters.move(100);
+chassis.pid_drive_set(-35_in, 70);
+pros::delay(200);
+left_lifters.brake();
+right_lifters.brake();
+pros::delay(650);
+chassis.pid_drive_set(5_in, 40);
+chassis.pid_wait();
+chassis.pid_turn_set(180_deg, 60);
+chassis.pid_wait();
+
+
+left_lifters.move(-60);
+right_lifters.move(-60);
+pros::delay(200);
+left_lifters.brake();
+right_lifters.brake();
+chassis.pid_drive_set(11_in, 60);
+chassis.pid_wait();
+lower_doinker.set(true);
+pros::delay(300);
+left_lifters.move(100);
+right_lifters.move(100);
+pros::delay(200);
+left_lifters.brake();
+right_lifters.brake();
+chassis.pid_drive_set(-11_in, 60);
+chassis.pid_wait();
+left_lifters.move(-60);
+right_lifters.move(-60);
+pros::delay(400);
+left_lifters.brake();
+right_lifters.brake();
+chassis.pid_turn_set(90_deg, 70); // Facing the same goal again!
+chassis.pid_wait();
+chassis.pid_drive_set(13.75_in, 70);
 chassis.pid_wait();
 left_lifters.move(100);
 right_lifters.move(100);
 pros::delay(250);
-left_lifters.move(0);
-right_lifters.move(0);
-pros::delay(100);
-chassis.pid_wait();
 left_lifters.move(-60);
 right_lifters.move(-60);
 pros::delay(200);
+left_lifters.brake();
+right_lifters.brake();
 lower_doinker.set(false);
-pros::delay(600);
+pros::delay(250);
+chassis.pid_drive_set(-13.75_in, 70);
 chassis.pid_wait();
-chassis.pid_drive_set(-35_in, 60);
-left_lifters.move(100);
-right_lifters.move(100);
-pros::delay(200);
-left_lifters.move(0);
-right_lifters.move(0);
+chassis.pid_turn_set(90_deg, 70); // Facing the same goal again!
 chassis.pid_wait();
-chassis.pid_drive_set(5_in, 100);
-chassis.pid_wait();
+
 }
 
 void BlueLeftAuton() {
