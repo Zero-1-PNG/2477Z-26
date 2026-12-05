@@ -62,7 +62,6 @@ chassis.pid_wait();
 chassis.pid_drive_set(13.75_in, 70);
 chassis.pid_wait();
 
-
 left_lifters.move(100);
 right_lifters.move(100);
 pros::delay(250);
@@ -84,7 +83,6 @@ chassis.pid_drive_set(5_in, 40);
 chassis.pid_wait();
 chassis.pid_turn_set(180_deg, 60);
 chassis.pid_wait();
-
 
 left_lifters.move(-60);
 right_lifters.move(-60);
