@@ -88,9 +88,16 @@ pros::delay(200);
 left_lifters.brake();
 right_lifters.brake();
 chassis.pid_wait();
-chassis.pid_drive_set(3_in, 50);
+chassis.pid_drive_set(5_in, 70);
 chassis.pid_wait();
 chassis.pid_turn_set(180_deg, 60);
+chassis.pid_wait();
+left_lifters.move(-60);
+right_lifters.move(-60);
+chassis.pid_drive_set(11_in, 60);
+pros::delay(200);
+left_lifters.brake();
+right_lifters.brake();
 chassis.pid_wait();
 // one stack final
 }
