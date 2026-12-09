@@ -1,4 +1,5 @@
 #include <type_traits>
+#include "lift.hpp"
 #include "main.h"
 
 /////
@@ -55,75 +56,43 @@ void default_constants() {
 // Trigger the selected autonomous routine
 
 void RedLeftAuton() {
+// first pin start
 chassis.pid_drive_set(16_in, 70);
 chassis.pid_wait();
-chassis.pid_turn_set(90_deg, 70); // If flipped to positive, it then is used for the right side, and vise versa
+chassis.pid_turn_set(-90_deg, 70); // If flipped to positive, it then is used for the right side, and vise versa
 chassis.pid_wait();
-chassis.pid_drive_set(13.75_in, 70);
+chassis.pid_drive_set(-4_in, 50);
+left_lifters.move(60);
+right_lifters.move(60);
+pros::delay(500);
+left_lifters.brake();
+right_lifters.brake();
 chassis.pid_wait();
-
-left_lifters.move(100);
-right_lifters.move(100);
-pros::delay(250);
-left_lifters.move(-60);
-right_lifters.move(-60);
-pros::delay(200);
+chassis.pid_drive_set(25.5_in, 80);
+chassis.pid_wait();
+left_lifters.move(-100);
+right_lifters.move(-100);
+pros::delay(300);
 left_lifters.brake();
 right_lifters.brake();
 lower_doinker.set(false);
-pros::delay(350);
+pros::delay(1500);
+chassis.pid_wait();
+// first pin final
+
+// one stack start
 left_lifters.move(100);
 right_lifters.move(100);
 chassis.pid_drive_set(-35_in, 70);
 pros::delay(200);
 left_lifters.brake();
 right_lifters.brake();
-pros::delay(650);
-chassis.pid_drive_set(5_in, 40);
+chassis.pid_wait();
+chassis.pid_drive_set(3_in, 50);
 chassis.pid_wait();
 chassis.pid_turn_set(180_deg, 60);
 chassis.pid_wait();
-
-left_lifters.move(-60);
-right_lifters.move(-60);
-pros::delay(200);
-left_lifters.brake();
-right_lifters.brake();
-chassis.pid_drive_set(11_in, 60);
-chassis.pid_wait();
-lower_doinker.set(true);
-pros::delay(300);
-left_lifters.move(100);
-right_lifters.move(100);
-pros::delay(200);
-left_lifters.brake();
-right_lifters.brake();
-chassis.pid_drive_set(-11_in, 60);
-chassis.pid_wait();
-left_lifters.move(-60);
-right_lifters.move(-60);
-pros::delay(400);
-left_lifters.brake();
-right_lifters.brake();
-chassis.pid_turn_set(90_deg, 70); // Facing the same goal again!
-chassis.pid_wait();
-chassis.pid_drive_set(13.75_in, 70);
-chassis.pid_wait();
-left_lifters.move(100);
-right_lifters.move(100);
-pros::delay(250);
-left_lifters.move(-60);
-right_lifters.move(-60);
-pros::delay(200);
-left_lifters.brake();
-right_lifters.brake();
-lower_doinker.set(false);
-pros::delay(250);
-chassis.pid_drive_set(-13.75_in, 70);
-chassis.pid_wait();
-chassis.pid_turn_set(90_deg, 70); // Facing the same goal again!
-chassis.pid_wait();
-
+// one stack final
 }
 
 void BlueLeftAuton() {
@@ -137,6 +106,36 @@ upper_doinker.set(false);
 }
 
 void RedRightAuton() {
-chassis.pid_drive_set(15_in, 100);
-upper_doinker.set(false);
+left_lifters.move(-60);
+right_lifters.move(-60);
+chassis.pid_drive_set(11_in, 60);
+pros::delay(200);
+left_lifters.brake();
+right_lifters.brake();
+chassis.pid_wait();
+left_lifters.move(-60);
+right_lifters.move(-60);
+pros::delay(200);
+lower_doinker.set(true);
+left_lifters.brake();
+right_lifters.brake();
+chassis.pid_wait();
+left_lifters.move(100);
+right_lifters.move(100);
+chassis.pid_drive_set(-11_in, 60);
+pros::delay(300);
+left_lifters.brake();
+right_lifters.brake();
+chassis.pid_turn_set(-90_deg, 70); // Facing the same goal again!, same confirguartion with it being right side, it needs to be postitive
+chassis.pid_wait();
+chassis.pid_drive_set(15_in, 70);
+chassis.pid_wait();
+left_lifters.move(-60);
+right_lifters.move(-60);
+pros::delay(200);
+left_lifters.brake();
+right_lifters.brake();
+lower_doinker.set(false);
+pros::delay(1000);
+chassis.pid_wait();
 }
