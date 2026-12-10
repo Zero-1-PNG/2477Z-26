@@ -38,8 +38,7 @@ void initialize() {
   
   pros::delay(100);
 
-  left_lifters.set_brake_mode(MOTOR_BRAKE_HOLD);
-  right_lifters.set_brake_mode(MOTOR_BRAKE_HOLD);
+lifters.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD); // Set lift motors to hold position when no power is applied
 
   // Stop the user from doing anything while legacy ports configure
 
