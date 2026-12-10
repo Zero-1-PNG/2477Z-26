@@ -116,13 +116,9 @@ chassis.pid_wait();
 }
 
 void BlueLeftAuton() {
-chassis.pid_drive_set(15_in, 100);
-upper_doinker.set(false);
 }
 
 void BlueRightAuton() {
-chassis.pid_drive_set(15_in, 100);
-upper_doinker.set(false);
 }
 
 void RedRightAuton() {

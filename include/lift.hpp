@@ -4,6 +4,6 @@
 #include "api.h"
 
 // Motors & PID (replace 1 and -2 with your actual ports)
-pros::MotorGroup lifters({12, -17});
+extern pros::MotorGroup lifters;
 void set_lifters_input(int speed);
 void lifters_opcontrol();
