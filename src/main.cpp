@@ -12,7 +12,7 @@ ez::Drive chassis (
    {-4, -18, -10, -8}, // right Chassis Ports (negative port will reverse it!)
    {1, 15, 16, 3},  // left Chassis Ports (negative port will reverse it!)
   
-    14,      // IMU Port changed it too 17 11/12/26 //IMU Port changed again to 14 11/17/26
+    7, // IMU Port changed it too 17 11/12/26 //IMU Port changed again to 14 11/17/26 // IMU port changed again to 7 12/15/26
     3.25,  // Wheel Diameter (Remember, 4" wheels without screw holes are actually 4.125!)
     600  // Wheel RPM = cartridge * (motor gear / wheel gear)
 );

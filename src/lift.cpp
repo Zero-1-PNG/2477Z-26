@@ -1,6 +1,6 @@
 #include "main.h"
 
-pros::MotorGroup lifters({12, -17});
+pros::MotorGroup lifters({11, -17});
 
 void set_lifters_input(int speed) {
     lifters.move(speed);
