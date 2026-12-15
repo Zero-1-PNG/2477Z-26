@@ -262,6 +262,7 @@ void ez_template_extras() {
   lifters_opcontrol(); // Lift Control 8/7/26
   doinker_opcontrol(); // Piston Control 8/7/26
   doinker_control(); // Claw Control 8/7/26
+  grabber_opcontrol(); // Grabber Control 12/11/26
 
   pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
   }
