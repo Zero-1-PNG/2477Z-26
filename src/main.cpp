@@ -37,9 +37,8 @@ void initialize() {
   ez::ez_template_print();
   
   pros::delay(100);
-
 lifters.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD); // Set lift motors to hold position when no power is applied
-
+Grabber.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
   // Stop the user from doing anything while legacy ports configure
 
   // Look at your horizontal tracking wheel and decide if it's in front of the midline of your robot or behind it
