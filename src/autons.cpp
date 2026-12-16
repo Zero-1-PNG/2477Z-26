@@ -75,7 +75,7 @@ pros::delay(250);
 lifters.brake();
 chassis.pid_wait();
 Grabber.move(127);
-pros::delay(500);
+pros::delay(100);
 chassis.pid_wait();
 // first pin final
 
@@ -99,7 +99,15 @@ Grabber.move(-127);
 pros::delay(500);
 chassis.pid_drive_set(2_in, 70);
 chassis.pid_wait();
-chassis.pid_drive_set(-15_in, 50);
+// one stack final
+
+// two stack start
+
+// two stack final
+}
+
+void BlueLeftAuton() {
+  chassis.pid_drive_set(-15_in, 50);
 chassis.pid_wait_quick();
 lifters.move(100);
 pros::delay(200);
@@ -118,15 +126,8 @@ chassis.pid_wait();
 Grabber.move(127);
 pros::delay(500);
 chassis.pid_wait();
-// one stack final
-
-// two stack start
-
-// two stack final
 }
 
-void BlueLeftAuton() {
-}
 
 void BlueRightAuton() {
 }
