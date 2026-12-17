@@ -62,11 +62,11 @@ chassis.pid_wait();
 chassis.pid_turn_set(-90_deg, 50); // If flipped to negative, it then is used for the right side, and vise versa
 lifters.move(80);
 pros::delay(300);
-chassis.pid_wait();
-chassis.pid_drive_set(-4_in, 50);
 lifters.brake();
+chassis.pid_wait();
+chassis.pid_drive_set(-16_in, 80);
 chassis.pid_wait_quick_chain();
-chassis.pid_drive_set(24_in, 50);
+chassis.pid_drive_set(32_in, 50);
 chassis.pid_wait();
 lifters.move(-100);
 pros::delay(250);
