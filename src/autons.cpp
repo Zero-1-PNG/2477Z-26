@@ -270,7 +270,7 @@ pros::delay(200);
 chassis.pid_wait_quick();
 chassis.pid_drive_set(7.5_in, 50);
 chassis.pid_wait();
-chassis.pid_turn_set(-90_deg, 50); // If flipped to negative, it then is used for the right side, and vise versa
+chassis.pid_turn_set(90_deg, 50); // If flipped to negative, it then is used for the right side, and vise versa
 chassis.pid_wait();
 // defense final
 }
