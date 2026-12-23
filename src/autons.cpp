@@ -55,7 +55,7 @@ void default_constants() {
 
 // Trigger the selected autonomous routine
 
-void RedLeftAuton() {
+void AttackAuton() {
 // first pin start
 chassis.pid_drive_set(15.5_in, 50);
 chassis.pid_wait();
@@ -95,7 +95,7 @@ chassis.pid_wait_quick_chain();
 chassis.pid_drive_set(2.5_in, 70);
 Grabber.move(-127);
 pros::delay(300);
-chassis.pid_wait();
+chassis.pid_wait_quick();
 chassis.pid_drive_set(-13_in, 50);
 chassis.pid_wait();
 lifters.move(100);
@@ -135,7 +135,7 @@ chassis.pid_wait_quick_chain();
 chassis.pid_drive_set(2.5_in, 70);
 Grabber.move(-127);
 pros::delay(300);
-chassis.pid_wait();
+chassis.pid_wait_quick();
 chassis.pid_drive_set(-13_in, 50);
 chassis.pid_wait();
 lifters.move(100);
@@ -143,9 +143,137 @@ pros::delay(700);
 chassis.pid_turn_set(-90_deg, 50); // If flipped to negative, it then is used for the right side, and vise versa
 lifters.brake();
 chassis.pid_wait();
+Grabber.move(-127);
+chassis.pid_drive_set(-16.5_in, 50);
+chassis.pid_wait_quick_chain();
+chassis.pid_drive_set(27.5_in, 50);
+Grabber.move(127);
+pros::delay(100);
+chassis.pid_wait();
 // two stack final
+
+// Attack Start
+chassis.pid_drive_set(-35_in, 50);
+chassis.pid_wait_quick();
+Grabber.move(-127);
+pros::delay(200);
+chassis.pid_wait_quick();
+chassis.pid_drive_set(7.5_in, 50);
+chassis.pid_wait();
+chassis.pid_turn_set(180_deg, 50);
+chassis.pid_wait();
+
 }
 
+void DefenseAuton() {
+// first pin start
+chassis.pid_drive_set(15.5_in, 50);
+chassis.pid_wait();
+chassis.pid_turn_set(-90_deg, 50); // If flipped to negative, it then is used for the right side, and vise versa
+lifters.move(80);
+pros::delay(300);
+lifters.brake();
+chassis.pid_wait();
+chassis.pid_drive_set(-16_in, 80);
+chassis.pid_wait_quick_chain();
+chassis.pid_drive_set(29.5_in, 50);
+chassis.pid_wait();
+lifters.move(-100);
+pros::delay(150);
+lifters.brake();
+chassis.pid_wait();
+Grabber.move(127);
+pros::delay(100);
+chassis.pid_wait();
+// first pin final
+
+// one stack start
+chassis.pid_drive_set(-35_in, 50);
+chassis.pid_wait_quick();
+Grabber.move(-127);
+pros::delay(200);
+chassis.pid_wait_quick();
+chassis.pid_drive_set(7.5_in, 50);
+chassis.pid_wait();
+chassis.pid_turn_set(180_deg, 50);
+chassis.pid_wait();
+lifters.move(-100);
+pros::delay(200);
+chassis.pid_drive_set(11_in, 30);
+lifters.brake();
+chassis.pid_wait_quick_chain();
+chassis.pid_drive_set(2.5_in, 70);
+Grabber.move(-127);
+pros::delay(300);
+chassis.pid_wait_quick();
+chassis.pid_drive_set(-13_in, 50);
+chassis.pid_wait();
+lifters.move(100);
+pros::delay(700);
+chassis.pid_turn_set(-90_deg, 50); // If flipped to negative, it then is used for the right side, and vise versa
+lifters.brake();
+chassis.pid_wait();
+chassis.pid_drive_set(-16.5_in, 50);
+chassis.pid_wait_quick_chain();
+chassis.pid_drive_set(27.5_in, 50);
+lifters.move(70);
+pros::delay(250);
+lifters.brake();
+chassis.pid_wait();
+lifters.move(-50);
+pros::delay(200);
+Grabber.move(127);
+pros::delay(100);
+chassis.pid_wait();
+// one stack final
+
+// two stack start
+chassis.pid_drive_set(-35_in, 50);
+chassis.pid_wait_quick();
+Grabber.move(-127);
+pros::delay(200);
+chassis.pid_wait_quick();
+chassis.pid_drive_set(7.5_in, 50);
+chassis.pid_wait();
+chassis.pid_turn_set(180_deg, 50);
+chassis.pid_wait();
+lifters.move(-100);
+chassis.pid_drive_set(11_in, 30);
+pros::delay(200);
+lifters.brake();
+chassis.pid_wait_quick_chain();
+chassis.pid_drive_set(2.5_in, 70);
+Grabber.move(-127);
+pros::delay(300);
+chassis.pid_wait_quick();
+chassis.pid_drive_set(-13_in, 50);
+chassis.pid_wait();
+lifters.move(100);
+pros::delay(700);
+chassis.pid_turn_set(-90_deg, 50); // If flipped to negative, it then is used for the right side, and vise versa
+lifters.brake();
+chassis.pid_wait();
+Grabber.move(-127);
+chassis.pid_drive_set(-16.5_in, 50);
+chassis.pid_wait_quick_chain();
+chassis.pid_drive_set(27.5_in, 50);
+Grabber.move(127);
+pros::delay(100);
+chassis.pid_wait();
+// two stack final
+
+// defense start
+chassis.pid_drive_set(-35_in, 50);
+chassis.pid_wait_quick();
+Grabber.move(-127);
+pros::delay(200);
+chassis.pid_wait_quick();
+chassis.pid_drive_set(7.5_in, 50);
+chassis.pid_wait();
+chassis.pid_turn_set(-90_deg, 50); // If flipped to negative, it then is used for the right side, and vise versa
+chassis.pid_wait();
+// defense final
+}
 void SkillsAuton() {
 // first pin start
 chassis.pid_drive_set(15.5_in, 50);
