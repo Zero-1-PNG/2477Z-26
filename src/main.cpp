@@ -68,9 +68,7 @@ Grabber.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
     {"Red Left Auton\n\nStarting Position: Plat Down", RedLeftAuton},
-    {"Blue Left Auton\n\nStarting Position: Plat Down", BlueLeftAuton},
-    {"Red Right Auton\n\nStarting Position: Plat Down", RedRightAuton},
-    {"Blue Right Auton\n\nStarting Position: Plat Down", BlueRightAuton},
+    {"Skills Auton\n\nStarting Position: Plat Down", SkillsAuton},
   });
 
   // Initialize chassis and auton selector
